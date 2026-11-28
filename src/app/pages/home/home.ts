@@ -74,10 +74,6 @@ readonly announcementSlides = [
     alt: 'Church announcement',
   },
   {
-    src: 'assets/announcements/NewYearRetreat.JPG',
-    alt: 'Church announcement',
-  },
-  {
     src: 'assets/announcements/BRAVE.jpg',
     alt: 'Church announcement',
   },
