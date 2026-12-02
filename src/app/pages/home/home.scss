@@ -499,13 +499,13 @@ $bg-warm: #f0ebe1;
 // --- Building Project ---
 
 .building-project-section {
-  padding: 40px 20px;
+  padding: 40px clamp(20px, 4vw, 60px);
   text-align: center;
 }
 
 .building-project-container {
   width: 100%;
-  max-width: 1350px;
+  max-width: none;
   margin: auto;
 
   h2 {
