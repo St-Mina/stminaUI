@@ -581,49 +581,6 @@ $bg-warm: #f0ebe1;
   }
 }
 
-// --- About Preview ---
-.about-preview {
-  background: #fff;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: center;
-}
-
-.about-image {
-  img {
-    width: 100%;
-    aspect-ratio: 4/3;
-    object-fit: cover;
-    object-position: center 58%;
-    border-radius: 12px;
-    display: block;
-  }
-}
-
-.about-text {
-  h2 {
-    font-size: 2rem;
-    color: $navy;
-    margin: 0 0 1.25rem;
-    line-height: 1.3;
-  }
-
-  p {
-    color: #555;
-    line-height: 1.7;
-    margin-bottom: 1rem;
-    font-size: 1rem;
-  }
-
-  .btn {
-    margin-top: 0.5rem;
-  }
-}
-
 // --- Clergy Section ---
 .clergy-section {
   background: #fff;
