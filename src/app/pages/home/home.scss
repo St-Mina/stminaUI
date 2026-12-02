@@ -499,49 +499,48 @@ $bg-warm: #f0ebe1;
 // --- Building Project ---
 
 .building-project-section {
-  padding: 48px 24px;
+  padding: 45px 24px 50px;
   background: linear-gradient(
     180deg,
     #ffffff 0%,
-    #f7f8fb 50%,
+    #f5f7fa 50%,
     #ffffff 100%
   );
+  text-align: center;
 }
 
 .building-project-container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1350px;
   margin: 0 auto;
-}
-
-.building-project-heading {
-  text-align: center;
-  margin-bottom: 28px;
 
   h2 {
+    text-align: center;
     color: #192742;
-    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
     font-weight: 700;
-    letter-spacing: -0.5px;
-    margin: 0 0 8px;
+    line-height: 1.5;
+    margin: 0 0 24px;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: #c4a477;
+      border-radius: 4px;
+      margin: 12px auto 0;
+    }
   }
 
-  h3 {
-    color: #192742;
-    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
-    font-weight: 500;
-    line-height: 1.8;
-    margin: 0;
+  p {
+    text-align: center;
+    color: #5e6878;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin: 0 auto 24px;
+    max-width: 850px;
   }
-}
-
-.building-heading-divider {
-  display: block;
-  width: 65px;
-  height: 3px;
-  margin: 16px auto 0;
-  background: #c4a477;
-  border-radius: 10px;
 }
 
 .building-animation {
@@ -549,50 +548,49 @@ $bg-warm: #f0ebe1;
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  isolation: isolate;
-
   background: #080f20;
-  border: 1px solid rgba(25, 39, 66, 0.15);
-  border-radius: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(25, 39, 66, 0.12);
 
   box-shadow:
-    0 15px 45px rgba(25, 39, 66, 0.12),
-    0 3px 10px rgba(25, 39, 66, 0.06);
+    0 12px 35px rgba(25, 39, 66, 0.15),
+    0 3px 8px rgba(25, 39, 66, 0.06);
 
   iframe {
     display: block;
     width: 100%;
     height: 100%;
-    border: 0;
+    border: none;
   }
 }
 
-/* Tablet */
+// --- mobile ---
 
 @media (max-width: 1024px) {
   .building-project-section {
-    padding: 40px 20px;
+    padding: 35px 20px;
   }
 
   .building-animation {
-    border-radius: 16px;
+    border-radius: 12px;
   }
 }
 
-/* Mobile */
+// --- Mobile ---
 
 @media (max-width: 768px) {
   .building-project-section {
-    padding: 32px 12px;
+    padding: 28px 12px;
   }
 
-  .building-project-heading {
-    margin-bottom: 20px;
+  .building-project-container h2 {
+    font-size: 1.45rem;
+    margin-bottom: 18px;
   }
 
   .building-animation {
     aspect-ratio: 4 / 5;
-    border-radius: 12px;
+    border-radius: 10px;
   }
 }
 
