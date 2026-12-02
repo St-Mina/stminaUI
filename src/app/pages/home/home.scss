@@ -522,15 +522,6 @@ $bg-warm: #f0ebe1;
     line-height: 1.5;
     margin: 0 0 24px;
   }
-
-  p {
-    text-align: center;
-    color: #5e6878;
-    font-size: 1.05rem;
-    line-height: 1.7;
-    margin: 0 auto 24px;
-    max-width: 850px;
-  }
 }
 
 .building-animation {
@@ -554,7 +545,7 @@ $bg-warm: #f0ebe1;
   }
 }
 
-// --- mobile ---
+// --- Tablet ---
 
 @media (max-width: 1024px) {
   .building-project-section {
