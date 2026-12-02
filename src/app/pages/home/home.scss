@@ -499,28 +499,19 @@ $bg-warm: #f0ebe1;
 // --- Building Project ---
 
 .building-project-section {
-  padding: 45px 24px 26px;
-  background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #f5f7fa 50%,
-    #ffffff 100%
-  );
+  padding: 40px 20px;
   text-align: center;
 }
 
 .building-project-container {
   width: 100%;
   max-width: 1350px;
-  margin: 0 auto;
+  margin: auto;
 
   h2 {
-    text-align: center;
-    color: #192742;
-    font-size: clamp(1.6rem, 3vw, 2.3rem);
-    font-weight: 700;
-    line-height: 1.5;
-    margin: 0 0 48px;
+    color: #17335b;
+    font-size: 36px;
+    margin-bottom: 25px;
   }
 }
 
@@ -530,7 +521,7 @@ $bg-warm: #f0ebe1;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #080f20;
-  border-radius: 16px;
+  border-radius: 18px;
   border: 1px solid rgba(25, 39, 66, 0.12);
 
   box-shadow:
@@ -545,37 +536,24 @@ $bg-warm: #f0ebe1;
   }
 }
 
-// --- Tablet ---
-
-@media (max-width: 1024px) {
-  .building-project-section {
-    padding: 35px 20px;
-  }
-
-  .building-animation {
-    border-radius: 12px;
-  }
-}
-
 // --- Mobile ---
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
   .building-project-section {
-    padding: 28px 12px;
+    padding: 30px 15px;
   }
 
   .building-project-container h2 {
-    font-size: 1.45rem;
-    margin-bottom: 18px;
+    font-size: 30px;
   }
 
   .building-animation {
     aspect-ratio: 4 / 5;
-    border-radius: 10px;
   }
 }
 
 // --- Announcements ---
+
 .announcements-section {
   padding: 40px 20px;
   text-align: center;
