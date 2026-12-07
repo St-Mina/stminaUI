@@ -5,10 +5,7 @@ export interface HeroAnnouncementItem {
 /** Add or edit entries for urgent parish notices (e.g. liturgy cancellations). */
 export const heroAnnouncements = [
   {
-    message: 'We are excited to be renovating our Sunday School classrooms, and we are asking for your help with purchasing some of the items needed to complete the classrooms',
-  },
-  {
-   message: 'zeffy.com/ticketing/st-minas-shop'
+    message: 'St. Mina Coptic Orthodox Church - Nashville, TN',
   },
 ] as const satisfies readonly HeroAnnouncementItem[];
 
