@@ -66,10 +66,6 @@ export class Home {
 
 readonly announcementSlides = [
   {
-    src: 'assets/announcements/KoiahkPraises.JPG',
-    alt: 'Church announcement',
-  },
-  {
     src: 'assets/announcements/BRAVE.jpg',
     alt: 'Church announcement',
   },
