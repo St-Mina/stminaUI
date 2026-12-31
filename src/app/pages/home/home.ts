@@ -66,7 +66,7 @@ export class Home {
 
 readonly announcementSlides = [
   {
-    src: 'assets/images/imgAssets/NativityFeast.JPG',
+    src: 'assets/announcements/NativityFeast.JPG',
     alt: 'Church announcement',
   },
   {
