@@ -1,6 +1,7 @@
 <!-- Schedule -->
 <section class="section calendar-section">
   <div class="container">
+
     <div class="calendar-heading">
       <h2 class="section-title">
         Church Schedule | جدول الكنيسة
@@ -8,106 +9,213 @@
     </div>
 
     <div class="church-calendar">
-      <div class="calendar-topbar">
-        <div>
-          <span class="calendar-topbar-label">
-            Upcoming
-          </span>
 
-          <h3>Liturgies &amp; Services</h3>
+      <!-- Monthly Calendar -->
+      <div class="calendar-month">
+
+        <h3 class="calendar-month-title">
+          {{ monthTitle() }}
+        </h3>
+
+        <div
+          class="calendar-grid"
+          role="group"
+          [attr.aria-label]="monthTitle()"
+        >
+
+          @for (weekday of weekdays; track weekday) {
+            <span class="calendar-weekday">
+              {{ weekday }}
+            </span>
+          }
+
+          @for (day of calendarDays(); track $index) {
+
+            @if (day) {
+
+              <button
+                type="button"
+                class="calendar-day"
+                [class.is-today]="day.key === today()"
+                [class.is-selected]="day.key === selectedDay()"
+                [attr.aria-current]="day.key === today() ? 'date' : null"
+                [attr.aria-pressed]="day.key === selectedDay()"
+                [attr.aria-label]="dayLabel(day)"
+                (click)="selectDay(day)"
+              >
+
+                <span class="calendar-day-number">
+                  {{ day.number }}
+                </span>
+
+                <span
+                  class="calendar-day-dot"
+                  [class.has-events]="day.events.length > 0"
+                  aria-hidden="true"
+                ></span>
+
+              </button>
+
+            } @else {
+
+              <span
+                class="calendar-day-empty"
+                aria-hidden="true"
+              ></span>
+
+            }
+
+          }
+
         </div>
       </div>
 
-      @if (calendarLoading()) {
-        <div class="calendar-status">
-          <div class="calendar-loader"></div>
+      <!-- Selected Day Events -->
+      <div class="calendar-details">
 
-          <p>
-            Loading church calendar...
-          </p>
-        </div>
-      } @else if (calendarError()) {
-        <div class="calendar-status">
-          <p>
-            Our calendar could not be loaded right now.
-          </p>
-        </div>
-      } @else if (
-        calendarDayGroups().length === 0
-      ) {
-        <div class="calendar-status">
-          <p>
-            No upcoming events are currently scheduled.
-          </p>
-        </div>
-      } @else {
-        <div class="calendar-events">
-          @for (
-            group of calendarDayGroups();
-            track group.date.getTime()
-          ) {
-            <article class="calendar-event">
-              <div class="calendar-event-date">
-                <span class="calendar-event-day">
-                  {{ formatCalendarDay(group.date) }}
-                </span>
+        <h3 class="calendar-selected-title">
+          {{ selectedDayTitle() }}
+        </h3>
 
-                <strong>
-                  {{ group.date.getDate() }}
-                </strong>
+        @if (calendarLoading()) {
 
-                <span>
-                  {{
-                    group.date.toLocaleDateString(
-                      'en-US',
-                      {
-                        month: 'short'
-                      }
-                    )
-                  }}
-                </span>
-              </div>
+          <div class="calendar-status" role="status">
 
-              <div class="calendar-day-events">
-                @for (
-                  event of group.events;
-                  track event.id
-                ) {
-                  <div class="calendar-day-event">
-                    <div class="calendar-event-details">
-                      <span class="calendar-event-time">
-                        {{ formatCalendarTime(event) }}
-                      </span>
+            <div
+              class="calendar-loader"
+              aria-hidden="true"
+            ></div>
 
-                      <h4>
-                        {{ event.title }}
-                      </h4>
+            <p>Loading church calendar...</p>
 
-                      @if (event.location) {
-                        <p class="calendar-event-location">
-                          {{ event.location }}
-                        </p>
-                      }
-                    </div>
+          </div>
 
-                    @if (event.link) {
+        } @else if (calendarError()) {
+
+          <div class="calendar-status" role="status">
+
+            <p>
+              Our calendar could not be loaded right now.
+            </p>
+
+            <button
+              type="button"
+              class="calendar-retry"
+              (click)="retryCalendar()"
+            >
+              Try again
+            </button>
+
+          </div>
+
+        } @else if (selectedEvents().length === 0) {
+
+          <div class="calendar-status" role="status">
+            <p>No events scheduled for this day.</p>
+          </div>
+
+        } @else {
+
+          <div class="calendar-event-group">
+
+            <div
+              class="calendar-event-date"
+              aria-hidden="true"
+            >
+
+              <span>
+                {{ selectedMonthShort() }}
+              </span>
+
+              <strong>
+                {{ selectedDayNumber() }}
+              </strong>
+
+            </div>
+
+            <div class="calendar-day-events">
+
+              @for (event of selectedEvents(); track event.id) {
+
+                <article
+                  class="calendar-day-event"
+                  (keydown.escape)="closeAddMenu()"
+                >
+
+                  <div class="calendar-event-details">
+
+                    <span class="calendar-event-time">
+                      {{ formatCalendarTime(event) }}
+                    </span>
+
+                    <h4>
+                      {{ event.title }}
+                    </h4>
+
+                    @if (event.location) {
+
+                      <p class="calendar-event-location">
+                        {{ event.location }}
+                      </p>
+
+                    }
+
+                  </div>
+
+                  <!-- Add to Personal Calendar -->
+                  <button
+                    type="button"
+                    class="calendar-event-link"
+                    [class.is-open]="activeEventMenu() === event.id"
+                    [attr.aria-expanded]="activeEventMenu() === event.id"
+                    [attr.aria-label]="'Add ' + event.title + ' to calendar'"
+                    (click)="toggleAddMenu(event.id)"
+                  >
+
+                    <span
+                      class="calendar-event-chevron"
+                      aria-hidden="true"
+                    ></span>
+
+                  </button>
+
+                  @if (activeEventMenu() === event.id) {
+
+                    <div
+                      class="calendar-add-options"
+                      aria-label="Add to calendar"
+                    >
+
+                      <button
+                        type="button"
+                        (click)="addToAppleCalendar(event)"
+                      >
+                        Apple Calendar
+                      </button>
+
                       <a
-                        class="calendar-event-link"
-                        [href]="event.link"
+                        [href]="googleCalendarUrl(event)"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="View event in Google Calendar"
+                        (click)="closeAddMenu()"
                       >
-                        &#8250;
+                        Google Calendar
                       </a>
-                    }
-                  </div>
-                }
-              </div>
-            </article>
-          }
-        </div>
-      }
+
+                    </div>
+
+                  }
+
+                </article>
+
+              }
+
+            </div>
+          </div>
+
+        }
+
+      </div>
     </div>
   </div>
 </section>
